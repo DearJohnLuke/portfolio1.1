@@ -3,7 +3,7 @@ import html, pathlib
 
 HERE = pathlib.Path(__file__).parent
 PHOTO = str((pathlib.Path(__file__).parent / "../public/assets/photo.png").resolve())
-SITE = "https://jeanluc-luzemba.vercel.app"
+SITE = "https://jeanlucluzemba.tech"
 
 CONTACT = {
     "fr": ["+32 467 613 480", "luzembajean-luc@outlook.com", "Bruxelles, Belgique", SITE.replace("https://", "")],
