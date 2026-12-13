@@ -26,6 +26,7 @@ import {
   SiNestjs,
   SiPrisma,
 } from "react-icons/si";
+import { TbDatabaseSearch, TbPlugConnected } from "react-icons/tb";
 
 
 // Texts of the about, experience and education tabs come from messages.resume.
@@ -34,6 +35,8 @@ import {
 // Icons in display order; `key` = name translated in messages.resume.skills.names.
 const skillList = [
     { icon: <SiAnthropic />, key: "llm" },
+    { icon: <TbDatabaseSearch />, key: "rag" },
+    { icon: <TbPlugConnected />, key: "mcp" },
     { icon: <FaPython />, name: "Python" },
     { icon: <SiTypescript />, name: "TypeScript" },
     { icon: <FaNodeJs />, name: "Node.js" },
