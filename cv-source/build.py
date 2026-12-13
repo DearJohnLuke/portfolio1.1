@@ -21,6 +21,7 @@ T = {
      "Agents LLM (Claude API) : décisions structurées, garde-fous, validation humaine",
      "Pipelines GenAI : transcription (Whisper), sélection par agent, rendu vidéo (FFmpeg), synthèse vocale locale",
      "Contrôle des sorties IA : vérification des chiffres contre les données sources",
+     "RAG sur PostgreSQL (pgvector) ; MCP : Claude Code connecté à Neon, Vercel et GitHub au quotidien",
      "Workers asynchrones : outbox transactionnelle, GitHub Actions",
    ]),
    ("Backend & données", [
@@ -44,6 +45,7 @@ T = {
    "Produit salon (Next.js, PostgreSQL) : 11 déploiements en Belgique, Suisse, France et RD Congo, 2 clients payants, mise en ligne en 1 jour par salon ; 0 double réservation possible (contrainte d'exclusion PostgreSQL)",
    "Robust Clip : pipeline IA Whisper → agent Claude → FFmpeg, de la spécification à la production avec paiements Stripe en 48 h",
    "ARM : agents LLM qui qualifient chaque lead et réservent les visites, moteur de règles déterministe en repli ; 106 tests sur une vraie base",
+   "Robust Pre-call : du premier appel au contrat signé ; NDA et contrats signés électroniquement (code e-mail, empreinte, heure, IP), NDA signés avec 3 entreprises ; audits avec expert facturés via liens de paiement Stripe ; 486 tests",
    "JOHN : rapport de gestion vidéo narré généré depuis les données du client, 2:29 rendus en ~1,5 min, 0 chiffre inventé (garde-fou sur les sources)",
    "Automatisation financière PME belges : chaîne facture Peppol → écriture comptable en 6 étapes automatisée, doublons bloqués avant paiement",
    "Qualité : 100+ cas de test par produit (Vitest, Playwright, XCTest) ; méthode RSDDF spécification → plan → preuve avant chaque mise en production",
@@ -90,6 +92,7 @@ T = {
      "LLM agents (Claude API): structured decisions, guardrails, human approval",
      "GenAI pipelines: transcription (Whisper), agent-driven selection, video rendering (FFmpeg), local TTS",
      "AI output control: figures checked against the source data",
+     "RAG on PostgreSQL (pgvector); MCP: Claude Code wired to Neon, Vercel and GitHub in daily delivery",
      "Async workers: transactional outbox, GitHub Actions",
    ]),
    ("Backend & data", [
@@ -113,6 +116,7 @@ T = {
    "Salon product (Next.js, PostgreSQL): 11 deployments in Belgium, Switzerland, France and DR Congo, 2 paying clients, live in 1 day per salon; 0 double bookings possible (PostgreSQL exclusion constraint)",
    "Robust Clip: AI pipeline Whisper → Claude director → FFmpeg, from specification to production with Stripe payments in 48 hours",
    "ARM: LLM agents that qualify every lead and book visits, deterministic rules engine as fallback; 106 tests on a real database",
+   "Robust Pre-call: first call to signed deal; NDAs and contracts signed electronically (e-mail code, hash, time, IP), NDAs signed with 3 companies; expert audits billed through Stripe payment links; 486 tests",
    "JOHN: narrated management video generated from the client's own data, a 2:29 report rendered in ~1.5 min, 0 invented figures (source guard)",
    "Financial automation for Belgian SMEs: 6-step Peppol invoice → ledger chain automated, duplicates blocked before payment",
    "Quality: 100+ test cases per product (Vitest, Playwright, XCTest); RSDDF method specification → plan → proof before every release",
