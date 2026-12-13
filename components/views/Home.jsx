@@ -1,4 +1,7 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/components/I18nProvider";
 import { FiDownload } from "react-icons/fi";
 
 // components
@@ -8,21 +11,18 @@ import Stats from "@/components/Stats";
 
 
 const Home = () => {
+  const { t } = useI18n();
   return (
     <section className="h-full">
       <div className="container mx-auto h-full">
         <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-8 xl:pb-24">
           {/* text */}
           <div className="text-center xl:text-left order-2 xl:order-none">
-            <span className="text-xl">Forward Deployed Engineer</span>
+            <span className="text-xl">{t.home.role}</span>
             <h1 className="h1 mb-6">
-              Hello I'm <br /> <span className="text-accent">Jean-Luc Luzemba</span>
+              {t.home.hello} <br /> <span className="text-accent">Jean-Luc Luzemba</span>
             </h1>
-            <p className="max-w-[500px] mb-9 text-white/80">
-I embed with the client, turn their problem into software
-and ship it to production: LLM agents, data and SaaS systems.
-At Hag & Ink, monthly revenue is up 143 % since go-live.
-            </p>
+            <p className="max-w-[500px] mb-9 text-white/80">{t.home.intro}</p>
             {/* btn and socials */}
             <div className="flex flex-col xl:flex-row items-center gap-8">
               <Button
@@ -30,8 +30,8 @@ At Hag & Ink, monthly revenue is up 143 % since go-live.
                 size="lg"
                 className="uppercase flex items-center gap-2"
               >
-                <a href="/assets/CV-Jean-Luc-Luzemba-2026-11.pdf" download>
-                <span>Download CV</span>
+                <a href="/assets/CV-Jean-Luc-Luzemba-2026-11.pdf" download className="flex items-center gap-2 whitespace-nowrap">
+                <span>{t.home.downloadCv}</span>
                 <FiDownload className="text-xl" />
                 </a>
               </Button>

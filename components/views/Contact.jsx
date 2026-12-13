@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { useI18n } from "@/components/I18nProvider";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -17,26 +18,15 @@ import {
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 const info = [
-  {
-    icon: <FaPhoneAlt />,
-    title: "Phone",
-    description: "(+32) 467 613 480",
-  },
-  {
-    icon: <FaEnvelope />,
-    title: "Email",
-    description: "luzembajean-luc@outlook.com",
-  },
-  {
-    icon: <FaMapMarkerAlt />,
-    title: "Address",
-    description: "28, Boulevard d'ypres, 1000 Brussels, Belgique ",
-  },
+  { icon: <FaPhoneAlt />, label: "phone", description: "(+32) 467 613 480" },
+  { icon: <FaEnvelope />, label: "email", description: "luzembajean-luc@outlook.com" },
+  { icon: <FaMapMarkerAlt />, label: "address", description: null }, // localized address
 ];
 
 import { motion } from "framer-motion";
 
 const Contact = () => {
+  const { t } = useI18n();
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -51,39 +41,38 @@ const Contact = () => {
           {/* form */}
           <div className="xl:w-[54%] order-2 xl:order-none">
             <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl">
-              <h3 className="text-4xl text-accent">Let's work together</h3>
-              <p className="text-white/60">
-              Looking forward to hearing about your next big idea.
-              </p>
+              <h3 className="text-4xl text-accent">{t.contact.title}</h3>
+              <p className="text-white/60">{t.contact.intro}</p>
               {/* input */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input type="firstname" placeholder="Firstname" />
-                <Input type="lastname" placeholder="Lastname" />
-                <Input type="email" placeholder="Email address" />
-                <Input type="phone" placeholder="Phone number" />
+                <Input type="text" autoComplete="given-name" placeholder={t.contact.firstname} aria-label={t.contact.firstname} />
+                <Input type="text" autoComplete="family-name" placeholder={t.contact.lastname} aria-label={t.contact.lastname} />
+                <Input type="email" autoComplete="email" placeholder={t.contact.email} aria-label={t.contact.email} />
+                <Input type="tel" autoComplete="tel" placeholder={t.contact.phone} aria-label={t.contact.phone} />
               </div>
               {/* select */}
               <Select>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select a service" />
+                  <SelectValue placeholder={t.contact.selectService} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>Select a service</SelectLabel>
-                    <SelectItem value="est">IT Project</SelectItem>
-                    <SelectItem value="cst">Data Analytics</SelectItem>
-                    <SelectItem value="mst">Cybersecurity</SelectItem>
+                    <SelectLabel>{t.contact.selectService}</SelectLabel>
+                    <SelectItem value="est">{t.contact.options.it}</SelectItem>
+                    <SelectItem value="cst">{t.contact.options.data}</SelectItem>
+                    <SelectItem value="mst">{t.contact.options.security}</SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
               {/* textarea */}
               <Textarea
                 className="h-[200px]"
-                placeholder="Type your message here."
+                placeholder={t.contact.message}
+                aria-label={t.contact.message}
               />
               {/* btn */}
-              <Button size="md" className="max-w-40">
-                Send message
+              <Button size="md" className="w-fit px-6">
+                {t.contact.send}
               </Button>
             </form>
           </div>
@@ -97,8 +86,8 @@ const Contact = () => {
                       <div className="text-[28px]">{item.icon}</div>
                     </div>
                     <div className="flex-1">
-                      <p className="text-white/60">{item.title}</p>
-                      <h3 className="text-xl">{item.description}</h3>
+                      <p className="text-white/60">{t.contact.labels[item.label]}</p>
+                      <h3 className="text-xl">{item.description ?? t.contact.address}</h3>
                     </div>
                   </li>
                 );

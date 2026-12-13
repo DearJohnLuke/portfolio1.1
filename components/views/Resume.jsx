@@ -28,131 +28,12 @@ import {
 } from "react-icons/si";
 
 
-// about data
-const about = {
-  title: "About me",
-  description:
-    "Forward Deployed Engineer: I work on the client's site, map how the business really runs, then design, build and ship the system end to end — LLM agents, TypeScript/Python backends, PostgreSQL, web and mobile, cloud and CI/CD. Every project is specified first, proven with automated tests and judged on measured results.",
-  info: [
-    {
-      fieldName: "Name",
-      fieldValue: "Jean-Luc Luzemba",
-    },
-    {
-      fieldName: "Phone",
-      fieldValue: "(+32) 467 613 480",
-    },
-    {
-      fieldName: "Experience",
-      fieldValue: "5+ Years",
-    },
-    {
-      fieldName: "Telegram",
-      fieldValue: "John Luke Luzemba",
-    },
-    {
-      fieldName: "Nationality",
-      fieldValue: "Congolais",
-    },
-    {
-      fieldName: "Email",
-      fieldValue: "luzembajean-luc@outlook.com",
-    },
-    {
-      fieldName: "consultant contract",
-      fieldValue: "Available",
-    },
-    {
-      fieldName: "Languages",
-      fieldValue: "French, English, Portuguese",
-    },
-  ],
-};
-
-// experience data
-const experience = {
-  icon: "/assets/resume/badge.svg",
-  title: "My Experience",
-  description:
-    "Since Nov 2024 I run Robust Code: 11 client deployments, +143 % monthly revenue at Hag & Ink since go-live, products shipped in 1 to 2 days. Before that: ICT, cybersecurity and support roles in international organisations.",
-  items: [
-    {
-      company: "Robust Code SARL — LLM agents, GenAI pipelines, SaaS",
-      position: "Founder & Forward Deployed Engineer",
-      duration: "2024 - Present",
-    },
-    {
-      company: "United States Agency for International Development",
-      position: "Cybersecurity Consultant",
-      duration: "2023- 2024",
-    },
-    {
-      company: "United States Agency for International Development",
-      position: "Support Technician Consultant",
-      duration: "November 2022 - 2023",
-    },
-    {
-      company: "National Social Security Fund",
-      position: "Intern",
-      duration: "June 2022",
-    },
-    {
-      company: "The-Way International",
-      position: "Support Technician",
-      duration: "2021 - 2022",
-    },
-    {
-      company: "FreeLance & Benevolat",
-      position: "Web Developer, Social media Manager",
-      duration: "2020 - 2021",
-    },
-  ],
-};
-
-// education data
-const education = {
-  icon: "/assets/resume/cap.svg",
-  title: "My education",
-  description:
-    "I possess multidisciplinary expertise in management, cybersecurity, programming, and web development.",
-  items: [
-    {
-      institution: "Harvard University",
-      degree: "Python Programming Certification",
-      duration: "2024",
-    },
-    {
-      institution: "Google",
-      degree: "Certification in Cybersecurity",
-      duration: "2023",
-    },
-    {
-      institution: "Leadership Academia University",
-      degree: "Bachelor’s in Strategic Management",
-    },
-    {
-      institution: "Federal University of Paraná",
-      degree: "Certification CS. in Portuguese Language",
-    },
-    {
-      institution: "Federal University of Parana",
-      degree: "Computer Science unachieve",
-    },
-    {
-      institution: "Salesian Catholic Contracted",
-      degree: "CESS",
-      duration: "2016",
-    },
-  ],
-};
+// Texts of the about, experience and education tabs come from messages.resume.
 
 // skills data
-const skills = {
-  title: "My skills",
-  description:
-    "LLM agents and GenAI pipelines (Claude API, Whisper, FFmpeg), TypeScript and Python backends, PostgreSQL, web and mobile, Docker, CI/CD and cloud deployment.",
-  skillList: [
-    { icon: <SiAnthropic />, name: "LLM agents (Claude API)" },
+// Icons in display order; `key` = name translated in messages.resume.skills.names.
+const skillList = [
+    { icon: <SiAnthropic />, key: "llm" },
     { icon: <FaPython />, name: "Python" },
     { icon: <SiTypescript />, name: "TypeScript" },
     { icon: <FaNodeJs />, name: "Node.js" },
@@ -166,7 +47,7 @@ const skills = {
     { icon: <SiNextdotjs />, name: "Next.js" },
     { icon: <SiFlutter />, name: "Flutter" },
     { icon: <SiSwift />, name: "Swift" },
-    { icon: <SiFfmpeg />, name: "FFmpeg (video pipelines)" },
+    { icon: <SiFfmpeg />, key: "ffmpeg" },
     { icon: <SiDocker />, name: "Docker" },
     { icon: <SiVercel />, name: "Vercel / Render / Neon" },
     { icon: <SiStripe />, name: "Stripe" },
@@ -174,8 +55,7 @@ const skills = {
     { icon: <FaJs />, name: "JavaScript" },
     { icon: <FaHtml5 />, name: "HTML5" },
     { icon: <FaCss3 />, name: "CSS3" },
-  ],
-};
+];
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -188,8 +68,15 @@ import {
 
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { motion } from "framer-motion";
+import { useI18n } from "@/components/I18nProvider";
 
 const Resume = () => {
+  const { t } = useI18n();
+  const { about, experience, education } = t.resume;
+  const skills = {
+    ...t.resume.skills,
+    skillList: skillList.map((s) => ({ ...s, name: s.key ? t.resume.skills.names[s.key] : s.name })),
+  };
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -205,10 +92,10 @@ const Resume = () => {
           className="flex flex-col xl:flex-row gap-[60px]"
         >
           <TabsList className="flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6">
-            <TabsTrigger value="experience">Experience</TabsTrigger>
-            <TabsTrigger value="education">Education</TabsTrigger>
-            <TabsTrigger value="skills">Skills</TabsTrigger>
-            <TabsTrigger value="about">About me</TabsTrigger>
+            <TabsTrigger value="experience">{t.resume.tabs.experience}</TabsTrigger>
+            <TabsTrigger value="education">{t.resume.tabs.education}</TabsTrigger>
+            <TabsTrigger value="skills">{t.resume.tabs.skills}</TabsTrigger>
+            <TabsTrigger value="about">{t.resume.tabs.about}</TabsTrigger>
           </TabsList>
 
           {/* content */}
@@ -226,7 +113,7 @@ const Resume = () => {
                       return (
                         <li
                           key={index}
-                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                          className="bg-[#232329] min-h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
                         >
                           <span className="text-accent">{item.duration}</span>
                           <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
@@ -258,7 +145,7 @@ const Resume = () => {
                       return (
                         <li
                           key={index}
-                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                          className="bg-[#232329] min-h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
                         >
                           <span className="text-accent">{item.duration}</span>
                           <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
@@ -298,7 +185,7 @@ const Resume = () => {
                               </div>
                             </TooltipTrigger>
                             <TooltipContent>
-                              <p className="capitalize">{skill.name}</p>
+                              <p>{skill.name}</p>
                             </TooltipContent>
                           </Tooltip>
                         </TooltipProvider>

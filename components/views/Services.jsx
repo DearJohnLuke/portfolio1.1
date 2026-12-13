@@ -2,48 +2,15 @@
 
 import { BsArrowDownRight } from "react-icons/bs";
 import Link from "next/link";
+import { useI18n } from "@/components/I18nProvider";
 
-const services = [
-  {
-    num: "01",
-    title: "AI Agents & GenAI Engineering",
-    description:
-      "LLM agents and AI pipelines (speech, video, documents, decisions) built into your systems, with guardrails, human approval and automated tests.",
-    href: "https://www.robust-code.com",
-  },
-  {
-    num: "02",
-    title: "IT Project Management (CIT Projects)",
-    description:
-      "Planning, coordinating, and delivering IT projects with focus on efficiency, scalability, and stakeholder alignment.",
-    href: "https://www.robust-code.com",
-  },
-  {
-    num: "03",
-    title: "Data Analytics & Business Intelligence",
-    description:
-      "Transforming raw data into actionable insights using SQL, Power BI, and data modeling techniques to support decision-making.",
-    href: "https://www.robust-code.com",
-  },
-  {
-    num: "04",
-    title: "Cybersecurity & Risk Analysis",
-    description:
-      "Identifying vulnerabilities, securing systems, and applying cybersecurity best practices to protect digital infrastructures.",
-    href: "https://www.robust-code.com",
-  },
-  {
-    num: "05",
-    title: "Mobile & Web Application Development",
-    description:
-      "Designing and developing scalable web and mobile applications focused on performance, usability, and modern architectures.",
-    href: "https://www.robust-code.com",
-  },
-];
+// Texts (title, description) come from messages.services, in this order.
+const services = ["01", "02", "03", "04", "05"].map((num) => ({ num, href: "https://www.robust-code.com" }));
 
 import { motion } from "framer-motion";
 
 const Services = () => {
+  const { t } = useI18n();
   return (
     <section className="min-h-[80vh] flex flex-col justify-center py-12 xl:py-0">
       <div className="container mx-auto">
@@ -75,10 +42,10 @@ const Services = () => {
                 </div>
                 {/* title */}
                 <h2 className="text-[42px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500">
-                  {service.title}
+                  {t.services[index].title}
                 </h2>
                 {/* description */}
-                <p className="text-white/60">{service.description}</p>
+                <p className="text-white/60">{t.services[index].description}</p>
                 {/* border */}
                 <div className="border-b border-white/20 w-full"></div>
               </div>

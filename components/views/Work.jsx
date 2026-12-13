@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -18,7 +18,8 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import WorkSliderBtns from "@/components/WorkSliderBtns";
-import { projects, archive } from "@/lib/projects";
+import { localizeProjects, localizeArchive } from "@/lib/projects";
+import { useI18n } from "@/components/I18nProvider";
 
 const RoundBtn = ({ href, label, onClick, children }) => {
   const inner = (
@@ -47,18 +48,22 @@ const RoundBtn = ({ href, label, onClick, children }) => {
 };
 
 const Work = () => {
-  const [project, setProject] = useState(projects[0]);
+  const { locale, t } = useI18n();
+  const projects = useMemo(() => localizeProjects(t.projects), [t]);
+  const archive = useMemo(() => localizeArchive(t.archive), [t]);
+  const [index, setIndex] = useState(0);
+  const project = projects[index];
   const [swiper, setSwiper] = useState(null);
   const videos = useRef([]);
 
   const handleSlideChange = (swiper) => {
     // pause any playing demo when leaving its slide
     videos.current.forEach((v) => v && !v.paused && v.pause());
-    setProject(projects[swiper.activeIndex]);
+    setIndex(swiper.activeIndex);
   };
 
   const playCurrent = () => {
-    const v = videos.current[projects.indexOf(project)];
+    const v = videos.current[index];
     if (v) v.play();
   };
 
@@ -83,8 +88,14 @@ const Work = () => {
                 <span className="text-white/40 mb-2">/ {projects.length}</span>
               </div>
               {/* project category */}
-              <h2 className="text-[42px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">
-                {project.category} project
+              <h2
+                lang={locale}
+                className={`text-[42px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 hyphens-auto ${
+                  t.work.capitalizeCategory ? "capitalize" : ""
+                }`}
+              >
+                {project.category}
+                {t.work.projectSuffix}
               </h2>
               <h3 className="text-xl text-white">{project.title}</h3>
               {/* project description */}
@@ -105,7 +116,7 @@ const Work = () => {
               {project.proof?.length > 0 && (
                 <div>
                   <p className="uppercase text-sm tracking-widest text-white/40 mb-2">
-                    Measured results
+                    {t.work.measured}
                   </p>
                   <ul className="flex flex-col gap-2">
                     {project.proof.map((p, i) => (
@@ -122,21 +133,21 @@ const Work = () => {
               {/* buttons */}
               <div className="flex items-center gap-4">
                 {project.live && (
-                  <RoundBtn href={project.live} label="Live project">
+                  <RoundBtn href={project.live} label={t.work.live}>
                     <BsArrowUpRight className="text-white text-3xl group-hover:text-accent" />
                   </RoundBtn>
                 )}
                 {project.video && (
-                  <RoundBtn label="Play demo video" onClick={playCurrent}>
+                  <RoundBtn label={t.work.play} onClick={playCurrent}>
                     <BsPlayFill className="text-white text-3xl group-hover:text-accent" />
                   </RoundBtn>
                 )}
                 {project.github ? (
-                  <RoundBtn href={project.github} label="Github repository">
+                  <RoundBtn href={project.github} label={t.work.github}>
                     <BsGithub className="text-white text-3xl group-hover:text-accent" />
                   </RoundBtn>
                 ) : (
-                  <RoundBtn label="Private repository — code walkthrough on request">
+                  <RoundBtn label={t.work.privateRepo}>
                     <BsLockFill className="text-white text-2xl group-hover:text-accent" />
                   </RoundBtn>
                 )}
@@ -158,14 +169,14 @@ const Work = () => {
                     <div className="flex items-center justify-between gap-2 mb-3 min-h-[26px]">
                       {!item.github ? (
                         <span className="flex items-center gap-2 bg-[#232329] text-white/80 text-xs uppercase tracking-widest px-3 py-1 rounded-full">
-                          <BsLockFill className="text-accent" /> Private repo
+                          <BsLockFill className="text-accent" /> {t.work.privateBadge}
                         </span>
                       ) : (
                         <span />
                       )}
                       {item.video && (
                         <span className="bg-accent text-primary text-xs uppercase tracking-widest px-3 py-1 rounded-full">
-                          Demo video
+                          {t.work.demoBadge}
                         </span>
                       )}
                     </div>
@@ -187,7 +198,7 @@ const Work = () => {
                           fill
                           sizes="(min-width: 1200px) 50vw, 100vw"
                           className="object-contain"
-                          alt={`${item.title} screenshot`}
+                          alt={`${item.title} — ${t.work.screenshot}`}
                         />
                       )}
                     </div>
@@ -206,15 +217,15 @@ const Work = () => {
         {/* project index: every project one tap away */}
         <div className="mt-4 xl:mt-8">
           <p className="uppercase text-sm tracking-widest text-white/40 mb-3 text-center xl:text-left">
-            All projects
+            {t.work.allProjects}
           </p>
           <ul className="flex flex-wrap gap-2 justify-center xl:justify-start">
-            {projects.map((item, index) => (
-              <li key={index}>
+            {projects.map((item, i) => (
+              <li key={i}>
                 <button
-                  onClick={() => swiper && swiper.slideTo(index)}
+                  onClick={() => swiper && swiper.slideTo(i)}
                   className={`${
-                    item === project ? "bg-accent text-primary" : "bg-[#232329] text-white/80 hover:text-accent"
+                    i === index ? "bg-accent text-primary" : "bg-[#232329] text-white/80 hover:text-accent"
                   } text-sm px-4 py-2 rounded-full transition-all`}
                 >
                   {item.num} · {item.short}
@@ -228,11 +239,8 @@ const Work = () => {
         {/* archive */}
         <div className="mt-16 flex flex-col gap-[30px]">
           <div className="flex flex-col gap-2 text-center xl:text-left">
-            <h3 className="text-4xl font-bold">More projects</h3>
-            <p className="max-w-[700px] text-white/60 mx-auto xl:mx-0">
-              Other client and internal builds from the Robust Code GitHub organisation.
-              Private repositories are marked with a lock; code walkthrough on request.
-            </p>
+            <h3 className="text-4xl font-bold">{t.work.moreProjects}</h3>
+            <p className="max-w-[700px] text-white/60 mx-auto xl:mx-0">{t.work.moreIntro}</p>
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[30px]">
             {archive.map((item, index) => {

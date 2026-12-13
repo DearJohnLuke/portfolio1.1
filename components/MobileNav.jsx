@@ -4,41 +4,22 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { CiMenuFries } from "react-icons/ci";
-
-const links = [
-  {
-    name: "home",
-    path: "/",
-  },
-  {
-    name: "services",
-    path: "/services",
-  },
-  {
-    name: "resume",
-    path: "/resume",
-  },
-  {
-    name: "work",
-    path: "/work",
-  },
-  {
-    name: "contact",
-    path: "/contact",
-  },
-];
+import { useI18n } from "./I18nProvider";
+import { navLinks } from "./navLinks";
+import { localizedPath } from "@/lib/i18n/config";
 
 const MobileNav = () => {
   const pathname = usePathname();
+  const { locale, t } = useI18n();
   return (
     <Sheet>
-      <SheetTrigger className="flex justify-center items-center">
+      <SheetTrigger className="flex justify-center items-center" aria-label={t.nav.menu}>
         <CiMenuFries className="text-[32px] text-accent" />
       </SheetTrigger>
       <SheetContent className="flex flex-col">
         {/* logo */}
         <div className="mt-32 mb-40 text-center text-2xl">
-          <Link href="/">
+          <Link href={localizedPath(locale)}>
             <h1 className="text-4xl font-semibold">
               Jean-Luc<span className="text-accent">.</span>
             </h1>
@@ -46,17 +27,17 @@ const MobileNav = () => {
         </div>
         {/* nav */}
         <nav className="flex flex-col justify-center items-center gap-8">
-          {links.map((link, index) => {
+          {navLinks.map((link) => {
+            const href = localizedPath(locale, link.path);
             return (
               <Link
-                href={link.path}
-                key={index}
+                href={href}
+                key={link.key}
                 className={`${
-                  link.path === pathname &&
-                  "text-accent border-b-2 border-accent"
-                } text-xl capitalize hover:text-accent transition-all`}
+                  href === pathname && "text-accent border-b-2 border-accent"
+                } text-xl hover:text-accent transition-all`}
               >
-                {link.name}
+                {t.nav.links[link.key]}
               </Link>
             );
           })}

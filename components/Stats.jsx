@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import CountUp from "react-countup";
+import { useI18n } from "./I18nProvider";
 
 // Last known figures, shown only if GitHub cannot be reached.
 const FALLBACK = { commits: 1242, projects: 95, technologies: 52 };
 const POLL_MS = 60_000;
 
 const Stats = () => {
+  const { t } = useI18n();
   const [gh, setGh] = useState(FALLBACK);
 
   // Live: re-read the totals every minute while the page is open.
@@ -32,10 +34,10 @@ const Stats = () => {
   }, []);
 
   const stats = [
-    { num: 7, text: "Years of experience" },
-    { num: gh.projects, text: "GitHub projects", live: true },
-    { num: gh.technologies, text: "Technologies in production", live: true },
-    { num: gh.commits, text: "Code commits", live: true },
+    { num: 7, text: t.stats.years },
+    { num: gh.projects, text: t.stats.projects, live: true },
+    { num: gh.technologies, text: t.stats.technologies, live: true },
+    { num: gh.commits, text: t.stats.commits, live: true },
   ];
 
   return (
@@ -65,7 +67,7 @@ const Stats = () => {
                   {item.live && (
                     <span
                       className="ml-2 inline-block w-2 h-2 rounded-full bg-accent animate-pulse align-middle"
-                      title="Live from GitHub (DearJohnLuke + RobustCode-Incorporated)"
+                      title={t.stats.live}
                     />
                   )}
                 </p>
