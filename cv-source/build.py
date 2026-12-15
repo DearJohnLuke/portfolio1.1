@@ -167,6 +167,9 @@ PROJECTS = [
  ("Robust Clip", "TypeScript · Hono · Vue 3 · Whisper · FFmpeg · Stripe · GitHub Actions",
   "De la spécification à la production en 48 h ; paiements Stripe live ; 0 clip publié sans validation",
   "Specification to production in 48 h; live Stripe payments; 0 clip published without approval"),
+ ("Robust Pre-call", "TypeScript · Fastify · Drizzle · Vue 3 · Neon · Stripe",
+  "NDA signés en ligne (3 entreprises) ; audits experts via Stripe ; 486 tests",
+  "NDAs and contracts signed online (3 companies); expert audits via Stripe; 486 tests"),
  ("REM — Salon Edition", "Next.js 16 · React 19 · PostgreSQL · next-intl",
   "11 déploiements, 2 clients payants ; en ligne en 1 jour ; 4 langues, 3 devises",
   "11 deployments, 2 paying clients; live in 1 day; 4 languages, 3 currencies"),
@@ -297,7 +300,7 @@ h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64pt; l
 .meta { color: #444; margin: 1mm 0 2mm; }
 main ul { padding-left: 4mm; }
 main ul li { margin-bottom: 1mm; }
-.pj { margin-bottom: 1.8mm; }
+.pj { margin-bottom: 1.2mm; }
 .pn { font-weight: 700; font-size: 9pt; }
 .ps { font-size: 7.6pt; color: #555; letter-spacing: .01em; }
 .pp { font-size: 8.2pt; line-height: 1.38; }
