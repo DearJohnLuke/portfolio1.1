@@ -27,6 +27,7 @@ import {
   SiPrisma,
 } from "react-icons/si";
 import { TbDatabaseSearch, TbPlugConnected } from "react-icons/tb";
+import { FiExternalLink } from "react-icons/fi";
 
 
 // Texts of the about, experience and education tabs come from messages.resume.
@@ -148,7 +149,11 @@ const Resume = () => {
                       return (
                         <li
                           key={index}
-                          className="bg-[#232329] min-h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                          className={`bg-[#232329] min-h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1${
+                            item.url
+                              ? " relative group transition-colors hover:bg-[#2c2c33] focus-within:ring-2 focus-within:ring-accent"
+                              : ""
+                          }`}
                         >
                           <span className="text-accent">{item.duration}</span>
                           <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
@@ -159,6 +164,18 @@ const Resume = () => {
                             <span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
                             <p className="text-white/60">{item.institution}</p>
                           </div>
+                          {item.url && (
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${education.viewCertificate}: ${item.degree} (${item.institution})`}
+                              className="flex items-center gap-2 mt-2 text-sm text-accent group-hover:underline outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                            >
+                              {education.viewCertificate}
+                              <FiExternalLink aria-hidden="true" />
+                            </a>
+                          )}
                         </li>
                       );
                     })}
