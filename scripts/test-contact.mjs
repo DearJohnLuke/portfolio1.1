@@ -16,6 +16,6 @@ assert.equal(validateContact({ ...ok, service: "hack" }).data.service, ""); // u
 assert.equal(validateContact({ ...ok, firstname: "  Ana  " }).data.firstname, "Ana");
 assert.deepEqual(validateContact({}).errors, ["name", "email", "message"]);
 const link = mailtoFallback(ok, "AI agents", "Contact & more");
-assert.ok(link.startsWith("mailto:luzembajean-luc@outlook.com?subject=Contact%20%26%20more&body="));
+assert.ok(link.startsWith("mailto:jeanlucluzemba@robust-code.com?subject=Contact%20%26%20more&body="));
 assert.ok(decodeURIComponent(link).includes("Hello, I need an AI agent.\n\n—\nAna Peeters\nana@example.be"));
 console.log("contact tests OK (14 checks)");

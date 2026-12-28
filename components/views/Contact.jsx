@@ -19,7 +19,7 @@ import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 const info = [
   { icon: <FaPhoneAlt />, label: "phone", description: "(+32) 467 613 480" },
-  { icon: <FaEnvelope />, label: "email", description: "luzembajean-luc@outlook.com" },
+  { icon: <FaEnvelope />, label: "email", description: "jeanlucluzemba@robust-code.com" },
   { icon: <FaMapMarkerAlt />, label: "address", description: null }, // localized address
 ];
 

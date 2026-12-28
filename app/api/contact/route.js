@@ -5,7 +5,7 @@ import { validateContact, CONTACT_TO } from "@/lib/contact";
 // Env:
 //   RESEND_API_KEY  required; without it the API answers 503 and the page offers the visitor's mail app instead
 //   CONTACT_FROM    sender on a domain verified in Resend (default: Portfolio <portfolio@robust-code.com>)
-//   CONTACT_TO      recipient (default: luzembajean-luc@outlook.com)
+//   CONTACT_TO      recipient (default: jeanlucluzemba@robust-code.com)
 
 export const dynamic = "force-dynamic";
 
